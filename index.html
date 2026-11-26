@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>भरत चौहान - मेरा पहला पेज</title>
+    <style>
+        body { background-color: #f0f8ff; font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        h1 { color: darkblue; }
+        h2 { color: green; }
+        p { color: #333333; font-size: 18px; }
+        img { border-radius: 15px; border: 3px solid darkblue; }
+        a { color: white; background-color: darkblue; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin: 5px; }
+        button { color: white; background-color: green; padding: 12px 24px; border: none; border-radius: 5px; font-size: 16px; margin-top: 20px; }
+        button:hover { background-color: darkblue; cursor: pointer; }
+        #greeting { color: red; font-size: 22px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>नमस्ते! मैं भरत चौहान हूँ</h1>
+    <p>मैं वेब डेवलपर बनना चाहता हूँ।</p>
+    <p>मुझे इंटरनेट की दुनिया बहुत पसंद है।</p>
+
+    <h2>मेरी फोटो</h2>
+    <img src="https://cdn.phototourl.com/anon/2026-11-25-00d73bfd-4580-46c8-a857-70cd56ca6457.webp" alt="भरत चौहान की फोटो" width="300">
+
+    <h2>मेरे लिंक्स</h2>
+    <p>
+        <a href="https://www.instagram.com/abhay231023" target="_blank">Instagram</a>
+        <a href="hobbies.html">मेरे शौक देखें</a>
+    </p>
+
+    <!-- नया बटन जो नाम पूछेगा -->
+    <button onclick="askName()">मुझसे मेरा नाम पूछें</button>
+    
+    <!-- यहाँ नाम दिखेगा -->
+    <h3 id="greeting"></h3>
+
+    <!-- यह जावास्क्रिप्ट का कोड है -->
+    <script>
+        function askName() {
+            let naam = prompt("आपका नाम क्या है?");
+            if (naam != null && naam != "") {
+                document.getElementById("greeting").innerHTML = "नमस्ते, " + naam + " जी! स्वागत है। ";
+            }
+        }
+    </script>
+
+</body>
+</html>
