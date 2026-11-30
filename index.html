@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>भरत चौहान - मेरी वेबसाइट</title>
+
+<style>
+    body {
+        background-color: #f0f8ff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+    }
+
+    h1 { color: darkblue; }
+    h2 { color: green; }
+    p { color: #333; font-size: 18px; }
+
+    img {
+        border-radius: 15px;
+        border: 3px solid darkblue;
+        max-width: 90%;
+    }
+
+    a {
+        color: white;
+        background-color: darkblue;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        display: inline-block;
+        margin: 5px;
+    }
+
+    button {
+        color: white;
+        background-color: green;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+
+    button:hover { background-color: darkblue; }
+
+    #greeting {
+        color: red;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 400px;
+        margin: 30px auto;
+        box-shadow: 0 4px 15px #0002;
+        box-sizing: border-box;
+    }
+
+    input {
+        width: 100%;
+        padding: 13px;
+        margin: 10px 0;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    input:focus {
+        border-color: darkblue;
+        outline: none;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: #0756c9;
+    }
+
+    .submit-btn:hover {
+        background: #043a8a;
+    }
+
+    #result {
+        color: green;
+        font-size: 17px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- मेरा होम पेज -->
+    <h1>नमस्ते! मैं भरत चौहान हूँ</h1>
+    <p>मैं वेब डेवलपर बनना चाहता हूँ।</p>
+    <p>मुझे इंटरनेट की दुनिया बहुत पसंद है।</p>
+
+    <h2>मेरी फोटो</h2>
+    <img src="https://cdn.phototourl.com/anon/2026-11-25-00d73bfd-4580-46c8-a857-70cd56ca6457.webp" alt="भरत चौहान की फोटो" width="300">
+
+    <h2>मेरे लिंक्स</h2>
+    <p>
+        <a href="https://www.instagram.com/abhay231023" target="_blank">Instagram</a>
+        <a href="hobbies.html">मेरे शौक देखें</a>
+    </p>
+
+    <!-- बटन पर क्लिक करने पर सीधे नाम आएगा -->
+    <button onclick="showMyName()">मेरा नाम देखें</button>
+    <h3 id="greeting"></h3>
+
+    <hr>
+
+    <!-- Registration Form -->
+    <div class="container">
+        <h2>पंजीकरण फॉर्म</h2>
+        <p>कृपया अपनी जानकारी भरें</p>
+
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="अपना पूरा नाम लिखें" required>
+            
+            <input type="tel" id="phone" placeholder="मोबाइल नंबर लिखें" pattern="[0-9]{10}" maxlength="10" required>
+            
+            <input type="number" id="age" placeholder="अपनी उम्र लिखें" min="1" max="120" required>
+
+            <button type="submit" class="submit-btn">Submit करें</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // यह फंक्शन क्लिक करते ही सीधे आपका नाम दिखा देगा
+        function showMyName() {
+            document.getElementById("greeting").innerText = "नमस्ते, मेरा नाम भरत चौहान है।"; 
+        }
+
+        // Registration Form वाला फंक्शन
+        function submitForm(event) {
+            event.preventDefault(); // पेज को रीलोड होने से रोकता है
+
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let age = document.getElementById("age").value;
+
+            // स्क्रीन पर रिज़ल्ट दिखाना
+            document.getElementById("result").innerHTML = 
+                "आपकी जानकारी प्राप्त हुई!<br><br>" +
+                "नाम: " + name + "<br>" +
+                "फोन: " + phone + "<br>" +
+                "उम्र: " + age + " वर्ष";
+
+            // फॉर्म सबमिट होने के बाद उसे खाली करना
+            event.target.reset();
+
+            alert("आपका फॉर्म सफलतापूर्वक सबमिट हुआ!");
+        }
+    </script>
+
+</body>
+</html>
